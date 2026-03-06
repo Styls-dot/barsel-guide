@@ -1,0 +1,1118 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Barselsvejleder - Dansk lovgivning</title>
+<style>
+  :root {
+    --primary: #1a365d;
+    --primary-light: #2c5282;
+    --accent: #3182ce;
+    --accent-light: #ebf4ff;
+    --success: #276749;
+    --success-bg: #f0fff4;
+    --warning: #975a16;
+    --warning-bg: #fefcbf;
+    --danger: #c53030;
+    --danger-bg: #fff5f5;
+    --gray-50: #f7fafc;
+    --gray-100: #edf2f7;
+    --gray-200: #e2e8f0;
+    --gray-300: #cbd5e0;
+    --gray-500: #718096;
+    --gray-600: #4a5568;
+    --gray-700: #2d3748;
+    --gray-800: #1a202c;
+    --radius: 12px;
+    --shadow: 0 1px 3px rgba(0,0,0,.1), 0 1px 2px rgba(0,0,0,.06);
+    --shadow-lg: 0 10px 15px -3px rgba(0,0,0,.1), 0 4px 6px -2px rgba(0,0,0,.05);
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background: var(--gray-50);
+    color: var(--gray-800);
+    line-height: 1.6;
+    min-height: 100vh;
+  }
+  .container {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 20px;
+  }
+  header {
+    background: var(--primary);
+    color: white;
+    padding: 32px 20px;
+    text-align: center;
+  }
+  header h1 { font-size: 28px; font-weight: 700; margin-bottom: 8px; }
+  header p { opacity: .85; font-size: 15px; }
+
+  /* Progress */
+  .progress-bar {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    padding: 20px;
+    background: white;
+    border-bottom: 1px solid var(--gray-200);
+  }
+  .progress-step {
+    width: 40px; height: 6px;
+    background: var(--gray-200);
+    border-radius: 3px;
+    transition: background .3s;
+  }
+  .progress-step.active { background: var(--accent); }
+  .progress-step.done { background: var(--success); }
+
+  /* Steps */
+  .step { display: none; padding: 24px 0; }
+  .step.active { display: block; }
+  .step-title {
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--primary);
+    margin-bottom: 6px;
+  }
+  .step-subtitle {
+    color: var(--gray-500);
+    font-size: 14px;
+    margin-bottom: 24px;
+  }
+
+  /* Option cards */
+  .options { display: flex; flex-direction: column; gap: 12px; }
+  .option {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 18px 20px;
+    background: white;
+    border: 2px solid var(--gray-200);
+    border-radius: var(--radius);
+    cursor: pointer;
+    transition: all .2s;
+    user-select: none;
+  }
+  .option:hover { border-color: var(--accent); background: var(--accent-light); }
+  .option.selected { border-color: var(--accent); background: var(--accent-light); }
+  .option-icon {
+    font-size: 28px;
+    width: 48px; height: 48px;
+    display: flex; align-items: center; justify-content: center;
+    background: var(--gray-100);
+    border-radius: 10px;
+    flex-shrink: 0;
+  }
+  .option.selected .option-icon { background: var(--accent); color: white; }
+  .option-text h3 { font-size: 16px; font-weight: 600; }
+  .option-text p { font-size: 13px; color: var(--gray-500); margin-top: 2px; }
+
+  /* Buttons */
+  .btn-row {
+    display: flex;
+    gap: 12px;
+    margin-top: 32px;
+  }
+  .btn {
+    padding: 14px 28px;
+    border: none;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all .2s;
+  }
+  .btn-primary {
+    background: var(--accent);
+    color: white;
+    flex: 1;
+  }
+  .btn-primary:hover { background: var(--primary-light); }
+  .btn-primary:disabled {
+    background: var(--gray-300);
+    cursor: not-allowed;
+  }
+  .btn-back {
+    background: var(--gray-100);
+    color: var(--gray-600);
+  }
+  .btn-back:hover { background: var(--gray-200); }
+
+  /* Result */
+  .result-card {
+    background: white;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 24px;
+    margin-bottom: 16px;
+  }
+  .result-card h2 {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--primary);
+    margin-bottom: 16px;
+    padding-bottom: 12px;
+    border-bottom: 2px solid var(--gray-100);
+  }
+
+  /* Timeline */
+  .timeline { display: flex; flex-direction: column; gap: 0; }
+  .timeline-item {
+    display: flex;
+    align-items: stretch;
+    min-height: 70px;
+  }
+  .timeline-line {
+    width: 40px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    flex-shrink: 0;
+  }
+  .timeline-dot {
+    width: 16px; height: 16px;
+    border-radius: 50%;
+    background: var(--accent);
+    flex-shrink: 0;
+    margin-top: 4px;
+  }
+  .timeline-connector {
+    width: 2px;
+    flex: 1;
+    background: var(--gray-200);
+  }
+  .timeline-item:last-child .timeline-connector { display: none; }
+  .timeline-content {
+    flex: 1;
+    padding: 0 0 20px 12px;
+  }
+  .timeline-content h4 {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--gray-800);
+  }
+  .timeline-content .weeks {
+    display: inline-block;
+    background: var(--accent-light);
+    color: var(--accent);
+    font-weight: 700;
+    font-size: 13px;
+    padding: 2px 10px;
+    border-radius: 12px;
+    margin-left: 8px;
+  }
+  .timeline-content p {
+    font-size: 13px;
+    color: var(--gray-500);
+    margin-top: 4px;
+  }
+  .timeline-dot.earmarked { background: #d69e2e; }
+  .timeline-dot.transferable { background: #48bb78; }
+  .timeline-dot.extra { background: #9f7aea; }
+
+  /* Summary boxes */
+  .summary-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+  .summary-box {
+    padding: 16px;
+    border-radius: 10px;
+    text-align: center;
+  }
+  .summary-box .number {
+    font-size: 32px;
+    font-weight: 800;
+    line-height: 1.1;
+  }
+  .summary-box .label {
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: .5px;
+    margin-top: 4px;
+  }
+  .summary-total { background: var(--accent-light); color: var(--accent); }
+  .summary-earmarked { background: #fefcbf; color: #975a16; }
+  .summary-transfer { background: var(--success-bg); color: var(--success); }
+  .summary-extra { background: #faf5ff; color: #6b46c1; }
+
+  /* Info boxes */
+  .info-box {
+    padding: 16px;
+    border-radius: 10px;
+    font-size: 14px;
+    margin-bottom: 12px;
+  }
+  .info-box strong { display: block; margin-bottom: 4px; }
+  .info-warning { background: var(--warning-bg); color: var(--warning); border-left: 4px solid #d69e2e; }
+  .info-success { background: var(--success-bg); color: var(--success); border-left: 4px solid #48bb78; }
+  .info-danger { background: var(--danger-bg); color: var(--danger); border-left: 4px solid var(--danger); }
+  .info-neutral { background: var(--accent-light); color: var(--primary); border-left: 4px solid var(--accent); }
+
+  /* Deadline list */
+  .deadline-list { list-style: none; }
+  .deadline-list li {
+    padding: 12px 0;
+    border-bottom: 1px solid var(--gray-100);
+    font-size: 14px;
+    display: flex;
+    gap: 12px;
+  }
+  .deadline-list li:last-child { border-bottom: none; }
+  .deadline-icon {
+    width: 32px; height: 32px;
+    background: var(--warning-bg);
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 16px;
+    flex-shrink: 0;
+  }
+  .deadline-text strong { display: block; color: var(--gray-800); }
+  .deadline-text span { color: var(--gray-500); font-size: 13px; }
+
+  /* FAQ */
+  .faq-item {
+    border-bottom: 1px solid var(--gray-100);
+  }
+  .faq-q {
+    padding: 16px 0;
+    font-weight: 600;
+    font-size: 15px;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .faq-q::after {
+    content: '+';
+    font-size: 20px;
+    color: var(--gray-500);
+    transition: transform .2s;
+  }
+  .faq-item.open .faq-q::after {
+    content: '-';
+  }
+  .faq-a {
+    display: none;
+    padding: 0 0 16px;
+    font-size: 14px;
+    color: var(--gray-600);
+    line-height: 1.7;
+  }
+  .faq-item.open .faq-a { display: block; }
+
+  /* Disclaimer */
+  .disclaimer {
+    background: var(--gray-100);
+    border-radius: var(--radius);
+    padding: 20px;
+    margin-top: 24px;
+    font-size: 13px;
+    color: var(--gray-500);
+    text-align: center;
+    line-height: 1.7;
+  }
+  .disclaimer a { color: var(--accent); }
+
+  .btn-restart {
+    display: block;
+    width: 100%;
+    padding: 16px;
+    background: var(--gray-100);
+    color: var(--gray-600);
+    border: none;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    margin-top: 16px;
+  }
+  .btn-restart:hover { background: var(--gray-200); }
+
+  .legend {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-bottom: 16px;
+    font-size: 12px;
+    color: var(--gray-500);
+  }
+  .legend-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .legend-dot {
+    width: 10px; height: 10px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  @media (max-width: 480px) {
+    .summary-grid { grid-template-columns: 1fr; }
+    header h1 { font-size: 22px; }
+    .container { padding: 16px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Barselsvejleder</h1>
+  <p>Beregn din orlov efter dansk barselslovgivning (lov om barselsdagpenge, gældende fra 2. aug. 2022)</p>
+</header>
+
+<div class="progress-bar" id="progressBar">
+  <div class="progress-step" data-step="1"></div>
+  <div class="progress-step" data-step="2"></div>
+  <div class="progress-step" data-step="3"></div>
+  <div class="progress-step" data-step="4"></div>
+  <div class="progress-step" data-step="5"></div>
+</div>
+
+<div class="container">
+
+  <!-- STEP 1: Rolle -->
+  <div class="step active" id="step1">
+    <div class="step-title">Hvem er du?</div>
+    <div class="step-subtitle">Vælg din rolle i forbindelse med barsel</div>
+    <div class="options">
+      <div class="option" data-value="mor" onclick="select(this, 'role')">
+        <div class="option-icon">&#x1F930;</div>
+        <div class="option-text">
+          <h3>Mor (fødende forælder)</h3>
+          <p>Du er gravid eller har født barnet</p>
+        </div>
+      </div>
+      <div class="option" data-value="far" onclick="select(this, 'role')">
+        <div class="option-icon">&#x1F468;&#x200D;&#x1F37C;</div>
+        <div class="option-text">
+          <h3>Far / medmor</h3>
+          <p>Du er far, medmor eller ikke-fødende forælder</p>
+        </div>
+      </div>
+    </div>
+    <div class="btn-row">
+      <button class="btn btn-primary" id="btn1" disabled onclick="goTo(2)">Næste</button>
+    </div>
+  </div>
+
+  <!-- STEP 2: Beskæftigelse -->
+  <div class="step" id="step2">
+    <div class="step-title">Hvad er din beskæftigelse?</div>
+    <div class="step-subtitle">Din beskæftigelsestype afgør bl.a. øremærkning af orlov</div>
+    <div class="options">
+      <div class="option" data-value="lønmodtager" onclick="select(this, 'employment')">
+        <div class="option-icon">&#x1F4BC;</div>
+        <div class="option-text">
+          <h3>Lønmodtager</h3>
+          <p>Ansat i en virksomhed (fuldtid eller deltid)</p>
+        </div>
+      </div>
+      <div class="option" data-value="selvstændig" onclick="select(this, 'employment')">
+        <div class="option-icon">&#x1F3E2;</div>
+        <div class="option-text">
+          <h3>Selvstændig</h3>
+          <p>Driver egen virksomhed</p>
+        </div>
+      </div>
+      <div class="option" data-value="ledig" onclick="select(this, 'employment')">
+        <div class="option-icon">&#x1F4CB;</div>
+        <div class="option-text">
+          <h3>Ledig</h3>
+          <p>Modtager dagpenge eller kontanthjælp</p>
+        </div>
+      </div>
+      <div class="option" data-value="studerende" onclick="select(this, 'employment')">
+        <div class="option-icon">&#x1F393;</div>
+        <div class="option-text">
+          <h3>Studerende</h3>
+          <p>Under uddannelse (SU eller lignende)</p>
+        </div>
+      </div>
+    </div>
+    <div class="btn-row">
+      <button class="btn btn-back" onclick="goTo(1)">Tilbage</button>
+      <button class="btn btn-primary" id="btn2" disabled onclick="goTo(3)">Næste</button>
+    </div>
+  </div>
+
+  <!-- STEP 3: Familiesituation -->
+  <div class="step" id="step3">
+    <div class="step-title">Hvad er din familiesituation?</div>
+    <div class="step-subtitle">Soloforældre har ret til ekstra orlovsuger</div>
+    <div class="options">
+      <div class="option" data-value="par" onclick="select(this, 'family')">
+        <div class="option-icon">&#x1F46B;</div>
+        <div class="option-text">
+          <h3>To forældre</h3>
+          <p>Barnet har to juridiske forældre (uanset om I bor sammen)</p>
+        </div>
+      </div>
+      <div class="option" data-value="solo" onclick="select(this, 'family')">
+        <div class="option-icon">&#x1F9D1;</div>
+        <div class="option-text">
+          <h3>Soloforælder</h3>
+          <p>Du er eneforælder - barnet har kun én juridisk forælder</p>
+        </div>
+      </div>
+    </div>
+    <div class="btn-row">
+      <button class="btn btn-back" onclick="goTo(2)">Tilbage</button>
+      <button class="btn btn-primary" id="btn3" disabled onclick="goTo(4)">Næste</button>
+    </div>
+  </div>
+
+  <!-- STEP 4: Fødsel/adoption + antal -->
+  <div class="step" id="step4">
+    <div class="step-title">Fødsel eller adoption?</div>
+    <div class="step-subtitle">Og hvor mange børn drejer det sig om?</div>
+
+    <div style="margin-bottom: 20px;">
+      <div style="font-weight:600; font-size:14px; color:var(--gray-600); margin-bottom:10px;">Type:</div>
+      <div class="options">
+        <div class="option" data-value="fødsel" onclick="select(this, 'birthType')">
+          <div class="option-icon">&#x1F476;</div>
+          <div class="option-text">
+            <h3>Fødsel</h3>
+            <p>Biologisk fødsel</p>
+          </div>
+        </div>
+        <div class="option" data-value="adoption" onclick="select(this, 'birthType')">
+          <div class="option-icon">&#x2764;&#xFE0F;</div>
+          <div class="option-text">
+            <h3>Adoption</h3>
+            <p>National eller international adoption</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <div style="font-weight:600; font-size:14px; color:var(--gray-600); margin-bottom:10px;">Antal børn:</div>
+      <div class="options">
+        <div class="option" data-value="1" onclick="select(this, 'childCount')">
+          <div class="option-icon">&#x1F476;</div>
+          <div class="option-text">
+            <h3>Ét barn</h3>
+          </div>
+        </div>
+        <div class="option" data-value="2" onclick="select(this, 'childCount')">
+          <div class="option-icon">&#x1F476;&#x1F476;</div>
+          <div class="option-text">
+            <h3>Tvillinger eller flere</h3>
+            <p>Flerlingefødsel/-adoption giver ekstra uger</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="btn-row">
+      <button class="btn btn-back" onclick="goTo(3)">Tilbage</button>
+      <button class="btn btn-primary" id="btn4" disabled onclick="showResult()">Se dit resultat</button>
+    </div>
+  </div>
+
+  <!-- STEP 5: Resultat -->
+  <div class="step" id="step5">
+    <div id="resultContent"></div>
+    <button class="btn-restart" onclick="restart()">Start forfra</button>
+    <div class="disclaimer">
+      <strong>Vigtig juridisk bemærkning</strong><br>
+      Denne vejleder er baseret på barselsloven og barselsdagpengeloven som gældende fra 2. august 2022.
+      Vejlederen er kun orienterende og erstatter ikke individuel juridisk rådgivning.
+      Din overenskomst eller ansættelseskontrakt kan give bedre vilkår end loven.
+      Kontakt altid <a href="https://www.borger.dk/familie-og-boern/barsel-og-orlov" target="_blank">borger.dk</a>
+      eller <a href="https://www.udbetaling.dk" target="_blank">Udbetaling Danmark</a> for din præcise beregning.<br><br>
+      Sidst opdateret: marts 2026. Reglerne kan være ændret siden.
+    </div>
+  </div>
+
+</div>
+
+<script>
+const state = {
+  role: null,
+  employment: null,
+  family: null,
+  birthType: null,
+  childCount: null
+};
+
+function select(el, key) {
+  // Find siblings in same group
+  const parent = el.closest('.options');
+  parent.querySelectorAll('.option').forEach(o => o.classList.remove('selected'));
+  el.classList.add('selected');
+  state[key] = el.dataset.value;
+  updateButtons();
+}
+
+function updateButtons() {
+  document.getElementById('btn1').disabled = !state.role;
+  document.getElementById('btn2').disabled = !state.employment;
+  document.getElementById('btn3').disabled = !state.family;
+  document.getElementById('btn4').disabled = !(state.birthType && state.childCount);
+}
+
+function goTo(step) {
+  document.querySelectorAll('.step').forEach(s => s.classList.remove('active'));
+  document.getElementById('step' + step).classList.add('active');
+  updateProgress(step);
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function updateProgress(current) {
+  document.querySelectorAll('.progress-step').forEach(s => {
+    const n = parseInt(s.dataset.step);
+    s.classList.remove('active', 'done');
+    if (n < current) s.classList.add('done');
+    else if (n === current) s.classList.add('active');
+  });
+}
+
+function restart() {
+  state.role = null;
+  state.employment = null;
+  state.family = null;
+  state.birthType = null;
+  state.childCount = null;
+  document.querySelectorAll('.option').forEach(o => o.classList.remove('selected'));
+  updateButtons();
+  goTo(1);
+}
+
+function showResult() {
+  const r = calculate();
+  document.getElementById('resultContent').innerHTML = renderResult(r);
+  goTo(5);
+  // Attach FAQ toggles
+  document.querySelectorAll('.faq-item').forEach(item => {
+    item.querySelector('.faq-q').addEventListener('click', () => {
+      item.classList.toggle('open');
+    });
+  });
+}
+
+function calculate() {
+  const { role, employment, family, birthType, childCount } = state;
+  const isMor = role === 'mor';
+  const isEmployee = employment === 'lønmodtager';
+  const isSolo = family === 'solo';
+  const isBirth = birthType === 'fødsel';
+  const isMultiple = childCount === '2';
+
+  const periods = [];
+  let earmarkedWeeks = 0;
+  let transferableWeeks = 0;
+  let totalWeeksAfter = 0;
+  let totalWeeksBefore = 0;
+  const notes = [];
+
+  if (isMor && isBirth) {
+    // MOR - FØDSEL
+    periods.push({
+      name: 'Graviditetsorlov',
+      weeks: 4,
+      desc: 'Fra 4 uger før forventet termin. Ret til fravær fra arbejde og barselsdagpenge.',
+      type: 'standard'
+    });
+    totalWeeksBefore = 4;
+
+    periods.push({
+      name: 'Barselsorlov',
+      weeks: 10,
+      desc: 'De første 10 uger efter fødslen. De første 2 uger er obligatoriske (pligtorlov). De resterende 8 uger kan overdrages til den anden forælder.',
+      type: 'earmarked'
+    });
+
+    periods.push({
+      name: 'Forældreorlov',
+      weeks: 14,
+      desc: isEmployee
+        ? '14 ugers forældreorlov med dagpenge. Heraf er 9 uger øremærket til dig og kan IKKE overdrages. 5 uger kan overdrages til den anden forælder.'
+        : '14 ugers forældreorlov med dagpenge. Da du ikke er lønmodtager, er ingen uger øremærket - alle 14 uger kan overdrages.',
+      type: 'transferable'
+    });
+
+    totalWeeksAfter = 24;
+    if (isEmployee) {
+      earmarkedWeeks = 11; // 2 pligt + 9 øremærket forældreorlov
+      transferableWeeks = 13; // 8 barsel + 5 forældreorlov
+    } else {
+      earmarkedWeeks = 2; // kun pligtorlov
+      transferableWeeks = 22; // 8 barsel + 14 forældreorlov
+    }
+
+  } else if (isMor && !isBirth) {
+    // MOR - ADOPTION
+    periods.push({
+      name: 'Modtagelsesorlov',
+      weeks: 1,
+      desc: '1 uge øremærket orlov i forbindelse med modtagelsen af barnet.',
+      type: 'earmarked'
+    });
+    periods.push({
+      name: 'Orlov efter modtagelse',
+      weeks: 9,
+      desc: '9 ugers orlov med dagpenge efter modtagelse.',
+      type: 'standard'
+    });
+    periods.push({
+      name: 'Forældreorlov',
+      weeks: 14,
+      desc: isEmployee
+        ? '14 ugers forældreorlov. 9 uger er øremærket og kan ikke overdrages. 5 uger kan overdrages.'
+        : '14 ugers forældreorlov. Ingen øremærkning - alle kan overdrages.',
+      type: 'transferable'
+    });
+    totalWeeksAfter = 24;
+    if (isEmployee) {
+      earmarkedWeeks = 10;
+      transferableWeeks = 14;
+    } else {
+      earmarkedWeeks = 1;
+      transferableWeeks = 23;
+    }
+
+  } else if (!isMor && isBirth) {
+    // FAR - FØDSEL
+    periods.push({
+      name: 'Fædreorlov',
+      weeks: 2,
+      desc: '2 ugers orlov i forbindelse med fødslen. Skal holdes inden for de første 10 uger efter fødslen.',
+      type: 'earmarked'
+    });
+    periods.push({
+      name: 'Forældreorlov',
+      weeks: 22,
+      desc: isEmployee
+        ? '22 ugers forældreorlov med dagpenge. Heraf er 9 uger øremærket til dig og kan IKKE overdrages. 13 uger kan overdrages til den anden forælder.'
+        : '22 ugers forældreorlov med dagpenge. Da du ikke er lønmodtager, er ingen uger øremærket - alle 22 uger kan overdrages.',
+      type: 'transferable'
+    });
+    totalWeeksAfter = 24;
+    if (isEmployee) {
+      earmarkedWeeks = 11;
+      transferableWeeks = 13;
+    } else {
+      earmarkedWeeks = 2;
+      transferableWeeks = 22;
+    }
+
+  } else {
+    // FAR - ADOPTION
+    periods.push({
+      name: 'Modtagelsesorlov',
+      weeks: 1,
+      desc: '1 uge øremærket orlov i forbindelse med modtagelsen af barnet.',
+      type: 'earmarked'
+    });
+    periods.push({
+      name: 'Forældreorlov',
+      weeks: 23,
+      desc: isEmployee
+        ? '23 ugers forældreorlov. 9 uger øremærket, 14 uger kan overdrages.'
+        : '23 ugers forældreorlov. Ingen øremærkning - alle kan overdrages.',
+      type: 'transferable'
+    });
+    totalWeeksAfter = 24;
+    if (isEmployee) {
+      earmarkedWeeks = 10;
+      transferableWeeks = 14;
+    } else {
+      earmarkedWeeks = 1;
+      transferableWeeks = 23;
+    }
+  }
+
+  // Soloforælder
+  let soloExtraWeeks = 0;
+  if (isSolo) {
+    soloExtraWeeks = 22;
+    periods.push({
+      name: 'Ekstra orlov (soloforælder)',
+      weeks: soloExtraWeeks,
+      desc: 'Som soloforælder har du ret til den anden forælders overdragelige orlovsuger. Disse uger kan evt. overdrages til et nærtstående familiemedlem.',
+      type: 'extra'
+    });
+    totalWeeksAfter += soloExtraWeeks;
+  }
+
+  // Flerlingefødsel
+  let multipleExtraWeeks = 0;
+  if (isMultiple) {
+    multipleExtraWeeks = 26;
+    periods.push({
+      name: 'Ekstra forældreorlov (flerlinge)',
+      weeks: multipleExtraWeeks,
+      desc: '26 ekstra ugers forældreorlov med dagpenge ved flerlingefødsel/-adoption. Ugerne deles frit mellem forældrene.',
+      type: 'extra'
+    });
+    totalWeeksAfter += multipleExtraWeeks;
+  }
+
+  // Notes
+  if (isEmployee) {
+    notes.push({
+      type: 'warning',
+      title: 'Øremærket orlov - vigtigt!',
+      text: `Som lønmodtager har du 9 uger øremærket forældreorlov, der IKKE kan overdrages til den anden forælder. Disse uger bortfalder, hvis de ikke bruges inden barnet fylder 1 år.`
+    });
+  } else {
+    notes.push({
+      type: 'success',
+      title: 'Ingen øremærkning',
+      text: `Da du er ${employment}, er ingen af dine forældreorloven øremærket. Alle uger kan frit overdrages til den anden forælder.`
+    });
+  }
+
+  if (employment === 'ledig') {
+    notes.push({
+      type: 'neutral',
+      title: 'Ledige og barselsdagpenge',
+      text: 'Som ledig har du ret til barselsdagpenge, hvis du opfylder beskæftigelseskravet. Kontakt din a-kasse eller Udbetaling Danmark for at få bekræftet din ret.'
+    });
+  }
+
+  if (employment === 'studerende') {
+    notes.push({
+      type: 'neutral',
+      title: 'Studerende og barsel',
+      text: 'Som studerende har du ret til orlov, men din ret til barselsdagpenge afhænger af, om du har haft tilstrækkeligt arbejde ved siden af studiet. Du kan have ret til ekstra SU-klip under barsel. Kontakt din uddannelsesinstitution og Udbetaling Danmark.'
+    });
+  }
+
+  notes.push({
+    type: 'neutral',
+    title: 'Overenskomst og ansættelseskontrakt',
+    text: 'Mange overenskomster og ansættelseskontrakter giver ret til fuld løn under dele af barslen. Tjek din kontrakt eller kontakt din fagforening for at se, om du har ret til mere end lovens minimum.'
+  });
+
+  return {
+    periods,
+    earmarkedWeeks,
+    transferableWeeks,
+    totalWeeksBefore,
+    totalWeeksAfter,
+    soloExtraWeeks,
+    multipleExtraWeeks,
+    notes,
+    isMor,
+    isEmployee,
+    isSolo,
+    isBirth,
+    isMultiple
+  };
+}
+
+function renderResult(r) {
+  const roleLabel = r.isMor ? 'Mor' : 'Far/medmor';
+  const empLabel = state.employment.charAt(0).toUpperCase() + state.employment.slice(1);
+  const famLabel = r.isSolo ? 'Soloforælder' : 'To forældre';
+  const typeLabel = r.isBirth ? 'Fødsel' : 'Adoption';
+
+  let html = '';
+
+  // Header summary
+  html += `
+    <div class="result-card">
+      <h2>Din barselsplan: ${roleLabel}, ${empLabel}</h2>
+      <div style="font-size:14px; color:var(--gray-500); margin-bottom:16px;">
+        ${famLabel} &middot; ${typeLabel} &middot; ${r.isMultiple ? 'Flerlinge' : 'Et barn'}
+      </div>
+      <div class="summary-grid">
+        <div class="summary-box summary-total">
+          <div class="number">${r.totalWeeksAfter}${r.totalWeeksBefore ? '+' + r.totalWeeksBefore : ''}</div>
+          <div class="label">Uger i alt${r.totalWeeksBefore ? ' (efter+før)' : ''}</div>
+        </div>
+        <div class="summary-box summary-earmarked">
+          <div class="number">${r.earmarkedWeeks}</div>
+          <div class="label">Øremærkede uger</div>
+        </div>
+        <div class="summary-box summary-transfer">
+          <div class="number">${r.transferableWeeks}</div>
+          <div class="label">Overdragelige uger</div>
+        </div>`;
+  if (r.soloExtraWeeks || r.multipleExtraWeeks) {
+    html += `
+        <div class="summary-box summary-extra">
+          <div class="number">${r.soloExtraWeeks + r.multipleExtraWeeks}</div>
+          <div class="label">Ekstra uger</div>
+        </div>`;
+  }
+  html += `
+      </div>
+    </div>`;
+
+  // Timeline
+  html += `
+    <div class="result-card">
+      <h2>Dine orlovsperioder</h2>
+      <div class="legend">
+        <div class="legend-item"><div class="legend-dot" style="background:var(--accent)"></div>Standardorlov</div>
+        <div class="legend-item"><div class="legend-dot" style="background:#d69e2e"></div>Øremærket</div>
+        <div class="legend-item"><div class="legend-dot" style="background:#48bb78"></div>Kan overdrages</div>
+        ${(r.soloExtraWeeks || r.multipleExtraWeeks) ? '<div class="legend-item"><div class="legend-dot" style="background:#9f7aea"></div>Ekstra</div>' : ''}
+      </div>
+      <div class="timeline">`;
+
+  r.periods.forEach(p => {
+    const dotClass = p.type === 'earmarked' ? 'earmarked' : p.type === 'transferable' ? 'transferable' : p.type === 'extra' ? 'extra' : '';
+    html += `
+        <div class="timeline-item">
+          <div class="timeline-line">
+            <div class="timeline-dot ${dotClass}"></div>
+            <div class="timeline-connector"></div>
+          </div>
+          <div class="timeline-content">
+            <h4>${p.name}<span class="weeks">${p.weeks} uger</span></h4>
+            <p>${p.desc}</p>
+          </div>
+        </div>`;
+  });
+
+  html += `
+      </div>
+    </div>`;
+
+  // Overdragelse
+  if (!r.isSolo) {
+    html += `
+    <div class="result-card">
+      <h2>Overdragelse af orlov</h2>`;
+    if (r.isMor) {
+      if (r.isEmployee) {
+        html += `
+      <div class="info-box info-success">
+        <strong>Du kan overdrage op til ${r.isBirth ? 13 : 14} uger til den anden forælder</strong>
+        ${r.isBirth ? '8 uger barselsorlov (uge 3-10) + 5 uger forældreorlov.' : '14 uger forældreorlov (5 af de 14).'}
+        De 9 øremærkede uger af forældreorlov kan IKKE overdrages.
+      </div>
+      <div class="info-box info-neutral">
+        <strong>Du kan modtage uger fra den anden forælder</strong>
+        Den anden forælder kan overdrage sine overdragelige uger til dig, afhængigt af dennes beskæftigelsestype.
+        En lønmodtager-far kan overdrage op til 13 uger. En ikke-lønmodtager-far kan overdrage op til 22 uger.
+      </div>`;
+      } else {
+        html += `
+      <div class="info-box info-success">
+        <strong>Du kan overdrage op til ${r.transferableWeeks} uger</strong>
+        Da du ikke er lønmodtager, er ingen forældreorlov øremærket. Du kan overdrage alle ${r.isBirth ? 14 : 14} uger forældreorlov${r.isBirth ? ' + 8 uger barselsorlov' : ''}.
+      </div>`;
+      }
+    } else {
+      if (r.isEmployee) {
+        html += `
+      <div class="info-box info-success">
+        <strong>Du kan overdrage op til 13 uger til den anden forælder</strong>
+        13 af dine 22 uger forældreorlov kan overdrages. De 9 øremærkede uger kan IKKE overdrages.
+      </div>
+      <div class="info-box info-neutral">
+        <strong>Du kan modtage uger fra den anden forælder</strong>
+        Mor kan overdrage sine overdragelige uger til dig. En lønmodtager-mor kan overdrage op til 13 uger (8 barsel + 5 forældreorlov).
+      </div>`;
+      } else {
+        html += `
+      <div class="info-box info-success">
+        <strong>Du kan overdrage op til ${r.transferableWeeks} uger</strong>
+        Da du ikke er lønmodtager, er ingen forældreorlov øremærket. Alle ${r.isBirth ? 22 : 23} uger kan overdrages.
+      </div>`;
+      }
+    }
+    html += `</div>`;
+  }
+
+  // Soloforælder
+  if (r.isSolo) {
+    html += `
+    <div class="result-card">
+      <h2>Soloforælder - særlige regler</h2>
+      <div class="info-box info-success">
+        <strong>Du har ret til ekstra ${r.soloExtraWeeks} ugers orlov</strong>
+        Som soloforælder har du ret til den orlov, der ellers ville tilhøre den anden forælder.
+      </div>
+      <div class="info-box info-neutral">
+        <strong>Overdragelse til nærtstående</strong>
+        Du kan overdrage op til 22 uger af din orlov til et nærtstående familiemedlem (f.eks. bedsteforælder, din partner eller lignende). Den nærtstående skal opfylde betingelserne for barselsdagpenge.
+      </div>
+    </div>`;
+  }
+
+  // Frister
+  html += `
+    <div class="result-card">
+      <h2>Vigtige frister og varsling</h2>
+      <ul class="deadline-list">`;
+
+  if (r.isMor && r.isBirth) {
+    html += `
+        <li>
+          <div class="deadline-icon">&#x1F4C5;</div>
+          <div class="deadline-text">
+            <strong>Senest 3 måneder før termin</strong>
+            <span>Du skal varsle din arbejdsgiver om forventet fødselstidspunkt og om du vil bruge graviditetsorlov.</span>
+          </div>
+        </li>`;
+  }
+  if (!r.isMor && r.isBirth) {
+    html += `
+        <li>
+          <div class="deadline-icon">&#x1F4C5;</div>
+          <div class="deadline-text">
+            <strong>Senest 4 uger før forventet orlovsstart</strong>
+            <span>Du skal varsle din arbejdsgiver om, hvornår du forventer at holde fædreorlov.</span>
+          </div>
+        </li>`;
+  }
+  html += `
+        <li>
+          <div class="deadline-icon">&#x1F4C5;</div>
+          <div class="deadline-text">
+            <strong>Senest 6 uger efter ${r.isBirth ? 'fødsel' : 'modtagelse'}</strong>
+            <span>Begge forældre skal meddele arbejdsgiver, hvordan forældreorlov ønskes fordelt, og hvornår den holdes.</span>
+          </div>
+        </li>
+        <li>
+          <div class="deadline-icon">&#x1F4C5;</div>
+          <div class="deadline-text">
+            <strong>Inden barnet fylder 1 år</strong>
+            <span>${r.isEmployee ? 'Dine 9 øremærkede uger forældreorlov SKAL bruges inden barnet fylder 1 år - ellers bortfalder de.' : 'Forældreorlov med dagpenge skal som udgangspunkt holdes inden barnet fylder 1 år.'}</span>
+          </div>
+        </li>
+        <li>
+          <div class="deadline-icon">&#x1F4C5;</div>
+          <div class="deadline-text">
+            <strong>Udskydelse: op til 5 uger</strong>
+            <span>${r.isEmployee ? 'Som lønmodtager kan du retsbaseret udskyde op til 5 uger forældreorlov til barnet er mellem 1 og 9 år. Du skal varsle arbejdsgiver senest 8 uger før.' : 'Op til 5 uger forældreorlov kan efter aftale med arbejdsgiver udskydes til barnet er mellem 1 og 9 år.'}</span>
+          </div>
+        </li>
+      </ul>
+    </div>`;
+
+  // Notes
+  html += `
+    <div class="result-card">
+      <h2>Vigtige bemærkninger</h2>`;
+  r.notes.forEach(n => {
+    html += `
+      <div class="info-box info-${n.type}">
+        <strong>${n.title}</strong>
+        ${n.text}
+      </div>`;
+  });
+  html += `</div>`;
+
+  // Dagpenge info
+  html += `
+    <div class="result-card">
+      <h2>Barselsdagpenge</h2>
+      <div class="info-box info-neutral">
+        <strong>Dagpengesats</strong>
+        Barselsdagpenge udbetales med en fast ugentlig sats, der fastsættes årligt.
+        Den maksimale sats svarer til dagpengesatsen for ledige.
+        Tjek den aktuelle sats på <a href="https://www.borger.dk/familie-og-boern/barsel-og-orlov/barselsdagpenge" target="_blank" style="color:var(--accent)">borger.dk</a>.
+      </div>
+      <div class="info-box info-neutral">
+        <strong>Beskæftigelseskrav</strong>
+        For at modtage barselsdagpenge skal du opfylde et beskæftigelseskrav:
+        Du skal have arbejdet mindst 160 timer inden for de seneste 4 afsluttede kalendermåneder før orloven.
+        ${state.employment === 'selvstændig' ? 'Som selvstændig skal du have drevet virksomhed i mindst 6 måneder inden for de seneste 12 måneder, heraf den seneste måned.' : ''}
+      </div>
+      <div class="info-box info-neutral">
+        <strong>Ansøgning</strong>
+        Din arbejdsgiver skal indberette din orlov via NemRefusion.
+        Du modtager herefter et brev fra Udbetaling Danmark, hvor du skal bekræfte din orlov.
+        ${state.employment === 'selvstændig' ? 'Som selvstændig søger du selv via borger.dk.' : ''}
+        ${state.employment === 'ledig' ? 'Som ledig søger du via din a-kasse eller kommune.' : ''}
+      </div>
+    </div>`;
+
+  // FAQ
+  html += `
+    <div class="result-card">
+      <h2>Ofte stillede spørgsmål</h2>
+      <div class="faq-item">
+        <div class="faq-q">Hvad er øremærket orlov?</div>
+        <div class="faq-a">
+          Øremærket orlov er uger, der er reserveret til den enkelte forælder og ikke kan overdrages til den anden forælder.
+          Reglerne gælder kun for lønmodtagere. Hver lønmodtager-forælder har 9 uger øremærket forældreorlov.
+          Formålet er at sikre, at begge forældre holder orlov. Hvis de øremærkede uger ikke bruges inden barnet fylder 1 år, bortfalder de.
+          <br><br>
+          For selvstændige, ledige og studerende gælder øremærkningen ikke - alle forældreorloven kan overdrages.
+        </div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">Kan jeg arbejde deltid under orloven?</div>
+        <div class="faq-a">
+          Ja, du kan genoptage arbejdet delvist og strække orloven over en længere periode. Det kræver aftale med din arbejdsgiver.
+          Dine barselsdagpenge nedsættes forholdsmæssigt i de uger, hvor du arbejder. Kontakt Udbetaling Danmark for at få beregnet, hvordan deltid påvirker dine dagpenge.
+        </div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">Hvad sker der, hvis barnet er for tidligt født?</div>
+        <div class="faq-a">
+          Hvis barnet fødes før terminsdatoen, starter barselsorloven fra fødslen. De uger af graviditetsorloven, der ikke er brugt, bortfalder ikke - du bevarer dine fulde orlovsrettigheder.
+          Hvis barnet fødes mere end 4 uger for tidligt, kan du have ret til ekstra orlov før fødslen (den såkaldte forlængede graviditetsorlov). Kontakt Udbetaling Danmark.
+        </div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">Kan jeg holde ferie under barsel?</div>
+        <div class="faq-a">
+          Du kan efter aftale med din arbejdsgiver holde ferie i orlovsperioden.
+          Ferien afbryder orloven - dvs. du modtager feriepenge i stedet for barselsdagpenge i ferieperioden, og din orlov forlænges tilsvarende.
+          Du skal give Udbetaling Danmark besked om ferien.
+        </div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">Hvad med sygdom under graviditeten?</div>
+        <div class="faq-a">
+          Hvis du som gravid bliver sygemeldt på grund af graviditetsrelateret sygdom, kan du have ret til barselsdagpenge fra kommunen allerede før de 4 uger inden termin (sygedagpenge ved graviditetsbetinget sygdom).
+          Det gælder fx ved bækkenløsning, svær kvalme, truende for tidlig fødsel mv. Din læge skal dokumentere, at fraværet skyldes graviditeten.
+        </div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">Kan min partner og jeg holde orlov samtidig?</div>
+        <div class="faq-a">
+          Ja, I kan holde orlov samtidig. Mor og far/medmor kan godt holde forældreorlov i den samme periode.
+          Dog kan de overdragne uger kun bruges af den forælder, der modtager dem - ikke samtidig med at den overdragne forælder holder orlov.
+        </div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">Hvornår er orloven senest holdt?</div>
+        <div class="faq-a">
+          <strong>Hovedregel:</strong> Forældreorlov med barselsdagpenge skal holdes inden barnet fylder 1 år.<br>
+          <strong>Undtagelse:</strong> Op til 5 uger kan udskydes til barnet er mellem 1 og 9 år (retsbaseret udskydelse for lønmodtagere).<br>
+          <strong>Øremærkede uger:</strong> De 9 øremærkede uger bortfalder, hvis de ikke bruges inden barnet fylder 1 år.
+        </div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">Hvad hvis jeg skifter job under barsel?</div>
+        <div class="faq-a">
+          Din ret til barselsorlov og barselsdagpenge følger dig - ikke din arbejdsplads.
+          Hvis du skifter job, beholder du din ret til den resterende orlov. Du skal varsle din nye arbejdsgiver om orloven.
+          Retsbaseret udskydelse (5 uger) kan bruges hos den nye arbejdsgiver.
+        </div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">Kan jeg blive opsagt under barsel?</div>
+        <div class="faq-a">
+          Du er beskyttet mod opsigelse under barsel jf. ligebehandlingsloven. En arbejdsgiver må ikke opsige dig, fordi du er gravid eller holder orlov.
+          Hvis du opsiges under graviditet eller barsel, er det arbejdsgiveren, der skal bevise, at opsigelsen ikke skyldes barslen (omvendt bevisbyrde).
+          Kontakt din fagforening, hvis du mener, du er blevet uretmæssigt opsagt.
+        </div>
+      </div>
+    </div>`;
+
+  return html;
+}
+</script>
+</body>
+</html>
